@@ -152,7 +152,7 @@
                         </svg>
                     </div>
 
-                    <!-- Bulan Sabit Tengah -->
+                    <!-- Bulan Sabit & Ketupat Tengah -->
                     <div onclick="triggerMascotCheer(this)" class="w-14 h-14 sm:w-16 sm:h-16 rounded-3xl bg-gradient-to-br from-pastel-sageLight via-pastel-butterLight to-pastel-roseLight border border-pastel-warm shadow-card flex items-center justify-center animate-float-soft cursor-pointer select-none">
                         <svg class="w-8 h-8 text-pastel-sageDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
@@ -179,57 +179,26 @@
                 </p>
             </div>
 
-            <div id="profile-selection-view" class="bg-white/95 muslim-frame-card backdrop-blur-sm border border-pastel-warm rounded-3xl p-4 sm:p-7 shadow-soft">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <div>
-                        <h2 class="text-base sm:text-lg font-bold text-pastel-ink">Pilih Profil Kamu</h2>
-                        <p class="text-xs text-pastel-muted">Setiap profil menyimpan catatan ibadah &amp; preferensi sendiri</p>
-                    </div>
-                    <button onclick="openAddProfileModal()" class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-2xl bg-pastel-sageLight text-pastel-sageDark hover:bg-pastel-sage hover:text-white transition cursor-pointer">
-                        <span>+ Profil Baru</span>
-                    </button>
+            <div id="login-view" class="bg-white/95 muslim-frame-card backdrop-blur-sm border border-pastel-warm rounded-3xl p-5 sm:p-8 shadow-soft max-w-md mx-auto text-center space-y-4">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-pastel-ink">Masuk untuk Mulai</h2>
+                    <p class="text-xs text-pastel-muted mt-1">Catatan ibadahmu tersimpan di akun Google dan bisa dibuka dari perangkat mana pun</p>
                 </div>
-                <div id="profile-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                <button id="google-login-btn" type="button" onclick="loginWithGoogle()" disabled
+                    class="w-full inline-flex items-center justify-center gap-3 py-3 px-4 rounded-2xl border border-pastel-warm bg-white hover:bg-pastel-cream text-sm font-bold text-pastel-ink transition shadow-2xs cursor-pointer disabled:opacity-60 disabled:cursor-wait">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                    <span id="google-login-label">Memeriksa sesi...</span>
+                </button>
+                <p id="login-error-msg" class="hidden text-xs font-semibold text-pastel-roseDark"></p>
             </div>
 
-            <div id="pin-entry-view" class="hidden bg-white muslim-frame-card border border-pastel-warm rounded-3xl p-5 sm:p-7 shadow-soft max-w-md mx-auto">
-                <button onclick="backToProfiles()" class="text-xs font-bold text-pastel-muted hover:text-pastel-ink mb-4 inline-flex items-center gap-1 cursor-pointer">
-                    <span>← Ganti Profil</span>
-                </button>
-                <div class="flex items-center gap-3.5 mb-5">
-                    <div id="selected-profile-avatar" class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"></div>
-                    <div>
-                        <p class="text-xs text-pastel-muted">Masuk sebagai</p>
-                        <h3 id="selected-profile-name" class="text-lg font-extrabold text-pastel-ink">Nama</h3>
-                    </div>
-                </div>
-                <label class="block text-xs font-bold text-pastel-muted mb-2">Masukkan PIN (4 digit)</label>
-                <input id="pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
-                    class="w-full text-center tracking-[0.6em] text-xl font-extrabold py-3 px-4 rounded-2xl border border-pastel-warm bg-pastel-cream focus:outline-none focus:border-pastel-sage mb-3" />
-                <div id="pin-keypad" class="grid grid-cols-3 gap-2 mb-3">
-                    <button type="button" onclick="appendPinDigit('1')" class="py-2.5 rounded-2xl bg-pastel-cream hover:bg-pastel-warm border border-pastel-warm text-base font-extrabold text-pastel-ink transition cursor-pointer">1</button>
-                    <button type="button" onclick="appendPinDigit('2')" class="py-2.5 rounded-2xl bg-pastel-cream hover:bg-pastel-warm border border-pastel-warm text-base font-extrabold text-pastel-ink transition cursor-pointer">2</button>
-                    <button type="button" onclick="appendPinDigit('3')" class="py-2.5 rounded-2xl bg-pastel-cream hover:bg-pastel-warm border border-pastel-warm text-base font-extrabold text-pastel-ink transition cursor-pointer">3</button>
-                    <button type="button" onclick="appendPinDigit('4')" class="py-2.5 rounded-2xl bg-pastel-cream hover:bg-pastel-warm border border-pastel-warm text-base font-extrabold text-pastel-ink transition cursor-pointer">4</button>
-                    <button type="button" onclick="appendPinDigit('5')" class="py-2.5 rounded-2xl bg-pastel-cream hover:bg-pastel-warm border border-pastel-warm text-base font-extrabold text-pastel-ink transition cursor-pointer">5</button>
-                    <button type="button" onclick="appendPinDigit('6')" class="py-2.5 rounded-2xl bg-pastel-cream hover:bg-pastel-warm border border-pastel-warm text-base font-extrabold text-pastel-ink transition cursor-pointer">6</button>
-                    <button type="button" onclick="appendPinDigit('7')" class="py-2.5 rounded-2xl bg-pastel-cream hover:bg-pastel-warm border border-pastel-warm text-base font-extrabold text-pastel-ink transition cursor-pointer">7</button>
-                    <button type="button" onclick="appendPinDigit('8')" class="py-2.5 rounded-2xl bg-pastel-cream hover:bg-pastel-warm border border-pastel-warm text-base font-extrabold text-pastel-ink transition cursor-pointer">8</button>
-                    <button type="button" onclick="appendPinDigit('9')" class="py-2.5 rounded-2xl bg-pastel-cream hover:bg-pastel-warm border border-pastel-warm text-base font-extrabold text-pastel-ink transition cursor-pointer">9</button>
-                    <button type="button" onclick="clearPinInput()" class="py-2.5 rounded-2xl bg-white hover:bg-pastel-roseLight/60 border border-pastel-warm text-xs font-extrabold text-pastel-roseDark transition cursor-pointer">Hapus</button>
-                    <button type="button" onclick="appendPinDigit('0')" class="py-2.5 rounded-2xl bg-pastel-cream hover:bg-pastel-warm border border-pastel-warm text-base font-extrabold text-pastel-ink transition cursor-pointer">0</button>
-                    <button type="button" onclick="backspacePinDigit()" class="py-2.5 rounded-2xl bg-white hover:bg-pastel-warm border border-pastel-warm text-xs font-extrabold text-pastel-muted hover:text-pastel-ink transition cursor-pointer">←</button>
-                </div>
-                <p id="pin-error-msg" class="hidden text-xs font-semibold text-pastel-roseDark text-center mb-3">PIN salah. Silakan coba lagi.</p>
-                <button onclick="submitPin()" class="w-full py-3 rounded-2xl bg-pastel-sage text-white font-bold text-sm hover:bg-pastel-sageDark transition shadow-2xs cursor-pointer">
-                    Masuk ke Dashboard
-                </button>
-            </div>
-
-            <div id="add-profile-view" class="hidden bg-white muslim-frame-card border border-pastel-warm rounded-3xl p-5 sm:p-7 shadow-soft max-w-md mx-auto space-y-4">
+            <div id="setup-profile-view" class="hidden bg-white muslim-frame-card border border-pastel-warm rounded-3xl p-5 sm:p-7 shadow-soft max-w-md mx-auto space-y-4">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-lg font-extrabold text-pastel-ink">Buat Profil Baru</h3>
-                    <button onclick="closeAddProfileModal()" class="text-xs font-bold text-pastel-muted hover:text-pastel-ink cursor-pointer">Batal</button>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-pastel-ink">Lengkapi Profilmu</h3>
+                        <p id="setup-google-email" class="text-[11px] text-pastel-muted"></p>
+                    </div>
+                    <button onclick="logoutProfile()" class="text-xs font-bold text-pastel-muted hover:text-pastel-ink cursor-pointer">Batal</button>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-pastel-muted mb-1.5">Nama Panggilan</label>
@@ -247,13 +216,8 @@
                         </button>
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-pastel-muted mb-1.5">PIN 4 Digit</label>
-                    <input id="new-profile-pin" type="password" inputmode="numeric" maxlength="4" placeholder="1234"
-                        class="w-full px-4 py-2.5 rounded-2xl border border-pastel-warm bg-pastel-cream text-sm font-bold focus:outline-none focus:border-pastel-sage" />
-                </div>
-                <button onclick="createNewProfile()" class="w-full py-3 rounded-2xl bg-pastel-sage text-white font-bold text-sm hover:bg-pastel-sageDark transition cursor-pointer">
-                    Simpan Profil
+                <button id="save-profile-btn" onclick="createNewProfile()" class="w-full py-3 rounded-2xl bg-pastel-sage text-white font-bold text-sm hover:bg-pastel-sageDark transition cursor-pointer disabled:opacity-60">
+                    Simpan &amp; Mulai
                 </button>
             </div>
         </section>
@@ -533,7 +497,7 @@
                         <div>
                             <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-white mb-1.5">Waktu Sholat Berikutnya</span>
                             <h2 id="jadwal-next-name" class="text-2xl sm:text-3xl font-extrabold">Maghrib</h2>
-                            <p id="jadwal-next-detail" class="text-xs sm:text-sm text-white/90 mt-0.5">Pukul 17:52 • Bekasi &amp; Sekitarnya</p>
+                            <p id="jadwal-next-detail" class="text-xs sm:text-sm text-white/90 mt-0.5">Pukul 17:46 • Bekasi &amp; Sekitarnya</p>
                         </div>
                         <div class="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl px-4 py-3 text-left sm:text-right shrink-0">
                             <p class="text-[10px] font-bold uppercase tracking-wider text-white/80">Hitung Mundur</p>
@@ -699,7 +663,7 @@
                 <div class="bg-gradient-to-r from-pastel-skyLight via-pastel-sageLight/70 to-pastel-butterLight muslim-frame-card rounded-3xl p-4 sm:p-6 border border-pastel-warm flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 class="text-lg sm:text-2xl font-extrabold text-pastel-ink">Kalender Islam &amp; Ibadah</h2>
-                        <p class="text-xs sm:text-sm text-pastel-muted mt-0.5">Pantau tanggal Masehi, Hijriah, hari sunnah &amp; hari raya Islam</p>
+                        <p class="text-xs sm:text-sm text-pastel-muted mt-0.5">Pantau tanggal Masehi, Hijriah, hari sunnah &amp; catatan ibadah bulanan</p>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <button onclick="changeCalendarMonth(-1)" class="w-9 h-9 rounded-2xl bg-white border border-pastel-warm font-extrabold text-pastel-ink hover:bg-pastel-cream cursor-pointer">←</button>
@@ -711,16 +675,22 @@
                 <div class="bg-white muslim-frame-card rounded-3xl p-4 sm:p-6 border border-pastel-warm shadow-card space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h3 id="islamic-month-heading" class="text-base sm:text-lg font-extrabold text-pastel-ink">November 2026</h3>
-                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-bold">
-                            <span class="px-2.5 py-1 rounded-full bg-pastel-butterLight text-pastel-butterDark">Puasa Sunnah</span>
-                            <span class="px-2.5 py-1 rounded-full bg-pastel-sageLight text-pastel-sageDark">Hari Raya Islam</span>
+                        <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                            <span class="px-2.5 py-1 rounded-full bg-pastel-sageLight text-pastel-sageDark">Sholat Tercatat</span>
+                            <span id="cal-legend-haid" class="hidden px-2.5 py-1 rounded-full bg-pastel-roseLight text-pastel-roseDark">Libur Sholat</span>
+                            <span class="px-2.5 py-1 rounded-full bg-pastel-butterLight text-pastel-butterDark">Hari Sunnah</span>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[10px] sm:text-[11px] font-extrabold text-pastel-muted">
+                    <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-extrabold text-pastel-muted">
                         <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
                     </div>
-                    <div id="islamic-calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-1.5"></div>
+                    <div id="islamic-calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+                </div>
+
+                <!-- Detail Tanggal Terpilih -->
+                <div id="selected-calendar-detail" class="bg-white muslim-frame-card rounded-3xl p-4 sm:p-5 border border-pastel-warm shadow-card">
+                    <p class="text-xs font-bold text-pastel-muted">Ketuk salah satu tanggal pada kalender untuk melihat detail Hijriah &amp; catatan ibadahnya.</p>
                 </div>
             </main>
 
@@ -739,7 +709,7 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <h2 class="text-lg sm:text-xl font-extrabold text-pastel-ink">Profil &amp; Pengaturan Akun</h2>
-                            <p class="text-xs text-pastel-muted">Kelola nama panggilan, kategori profil, dan PIN keamanan</p>
+                            <p class="text-xs text-pastel-muted">Kelola nama panggilan dan akun Google kamu</p>
                         </div>
                         <span class="w-10 h-10 rounded-2xl bg-pastel-butterLight text-pastel-butterDark flex items-center justify-center animate-lantern-sway">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v2"/><path d="M8 7h8l2 4v6l-2 3H8l-2-3v-6l2-4z"/><circle cx="12" cy="14" r="1.5" fill="currentColor"/></svg>
@@ -752,9 +722,9 @@
                             <input id="edit-profile-name" type="text" class="w-full px-4 py-2.5 rounded-2xl border border-pastel-warm bg-pastel-cream text-sm font-bold focus:outline-none focus:border-pastel-sage" />
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-pastel-muted mb-1.5">PIN Baru (4 Digit)</label>
-                            <input id="edit-profile-pin" type="password" inputmode="numeric" maxlength="4" placeholder="Kosongkan jika tidak diubah"
-                                class="w-full px-4 py-2.5 rounded-2xl border border-pastel-warm bg-pastel-cream text-sm font-bold focus:outline-none focus:border-pastel-sage" />
+                            <label class="block text-xs font-bold text-pastel-muted mb-1.5">Akun Google</label>
+                            <input id="edit-profile-email" type="text" readonly
+                                class="w-full px-4 py-2.5 rounded-2xl border border-pastel-warm bg-pastel-warm/50 text-sm font-semibold text-pastel-muted focus:outline-none" />
                         </div>
                     </div>
 
@@ -763,7 +733,7 @@
                             Simpan Perubahan
                         </button>
                         <button onclick="deleteCurrentProfile()" class="px-4 py-2.5 rounded-2xl bg-pastel-roseLight text-pastel-roseDark text-xs font-extrabold hover:bg-pastel-rose hover:text-white transition cursor-pointer">
-                            Hapus Profil Ini
+                            Hapus Data &amp; Keluar
                         </button>
                     </div>
                 </div>
@@ -807,38 +777,60 @@
         </div>
     </nav>
 
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+        // GANTI dengan config dari Firebase Console (Project settings → Your apps → Web app)
+        const firebaseConfig = {
+            apiKey: "ISI_API_KEY",
+            authDomain: "ISI_PROJECT_ID.firebaseapp.com",
+            projectId: "ISI_PROJECT_ID",
+            appId: "ISI_APP_ID"
+        };
+
+        const configured = !String(firebaseConfig.apiKey).startsWith("ISI_");
+        const fire = { configured };
+
+        if (configured) {
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const db = getFirestore(app);
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: "select_account" });
+
+            fire.user = () => auth.currentUser;
+            fire.signIn = async () => {
+                try {
+                    return await signInWithPopup(auth, provider);
+                } catch (err) {
+                    if (err.code === "auth/popup-blocked") return signInWithRedirect(auth, provider);
+                    throw err;
+                }
+            };
+            fire.signOut = () => signOut(auth);
+            fire.load = async (uid) => {
+                const snap = await getDoc(doc(db, "users", uid));
+                return snap.exists() ? snap.data() : null;
+            };
+            fire.save = (uid, payload) => setDoc(doc(db, "users", uid), { ...payload, updatedAt: serverTimestamp() });
+            fire.remove = (uid) => deleteDoc(doc(db, "users", uid));
+
+            window.qalbuFB = fire;
+            onAuthStateChanged(auth, (user) => {
+                window.dispatchEvent(new CustomEvent("qalbu-auth", {
+                    detail: { user: user ? { uid: user.uid, email: user.email, displayName: user.displayName } : null }
+                }));
+            });
+        } else {
+            fire.user = () => null;
+            window.qalbuFB = fire;
+        }
+    </script>
+
     <script>
-        const STORAGE_KEY = 'qalbu_tracker_v1';
-
-        const DEFAULT_PROFILES = [
-            {
-                id: 'cacha',
-                name: 'Cacha',
-                pin: '1234',
-                category: 'muslimah',
-                accent: 'rose',
-                haidDates: ['2026-11-06'],
-                cycleLength: 28,
-                mensMonthOffset: 0,
-                logs: {},
-                favoriteDoas: ['doa-pagi-petang', 'ayat-kursi'],
-                readDoas: []
-            },
-            {
-                id: 'edo',
-                name: 'Edo',
-                pin: '1234',
-                category: 'general',
-                accent: 'sage',
-                haidDates: [],
-                cycleLength: 28,
-                mensMonthOffset: 0,
-                logs: {},
-                favoriteDoas: ['doa-sebelum-makan'],
-                readDoas: []
-            }
-        ];
-
+        
         const WAJIB_SHOLAT = [
             { id: 'subuh', name: 'Subuh', hint: 'Fajar shadiq', badgeBg: 'bg-pastel-skyLight', badgeText: 'text-pastel-skyDark' },
             { id: 'dzuhur', name: 'Dzuhur', hint: 'Tengah hari', badgeBg: 'bg-pastel-butterLight', badgeText: 'text-pastel-butterDark' },
@@ -947,7 +939,6 @@
 
         let appState = loadAppState();
         let activeProfileId = null;
-        let pendingLoginProfileId = null;
         let newProfileCategory = 'muslimah';
         let activeTab = 'beranda';
         let hadithIndex = 0;
@@ -961,52 +952,44 @@
         let manualCompassHeading = 0;
         let prayerCountdownInterval = null;
 
+        let cloudSaveTimer = null;
+        let cloudDirty = false;
+
         function loadAppState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
-                        const normalizedProfiles = parsed.profiles.map(p => ({
-                            ...p,
-                            haidDates: Array.isArray(p.haidDates) ? [...p.haidDates] : [],
-                            cycleLength: typeof p.cycleLength === 'number' ? p.cycleLength : 28,
-                            mensMonthOffset: typeof p.mensMonthOffset === 'number' ? p.mensMonthOffset : 0,
-                            logs: p.logs && typeof p.logs === 'object' ? { ...p.logs } : {},
-                            favoriteDoas: Array.isArray(p.favoriteDoas) ? [...p.favoriteDoas] : [],
-                            readDoas: Array.isArray(p.readDoas) ? [...p.readDoas] : []
-                        }));
-                        return {
-                            profiles: normalizedProfiles,
-                            selectedCity: parsed.selectedCity || 'bekasi'
-                        };
-                    }
-                }
-            } catch (err) {
-                console.warn('Gagal memuat state dari localStorage:', err);
-            }
-            return {
-                profiles: JSON.parse(JSON.stringify(DEFAULT_PROFILES)),
-                selectedCity: 'bekasi'
-            };
+            return { profiles: [], selectedCity: 'bekasi' };
         }
 
+        // Simpan ke Firestore (ditunda sebentar supaya tidak menulis tiap klik)
         function saveAppState() {
+            if (!getActiveProfile() || !window.qalbuFB?.user()) return;
+            cloudDirty = true;
+            clearTimeout(cloudSaveTimer);
+            cloudSaveTimer = setTimeout(() => { flushCloudSave(); }, 800);
+        }
+
+        async function flushCloudSave() {
+            clearTimeout(cloudSaveTimer);
+            const user = window.qalbuFB?.user();
+            const profile = getActiveProfile();
+            if (!cloudDirty || !user || !profile) return;
+            cloudDirty = false;
             try {
-                const snapshot = {
-                    profiles: appState.profiles.map(p => ({
-                        ...p,
-                        haidDates: Array.isArray(p.haidDates) ? [...p.haidDates] : [],
-                        cycleLength: typeof p.cycleLength === 'number' ? p.cycleLength : 28,
-                        mensMonthOffset: typeof p.mensMonthOffset === 'number' ? p.mensMonthOffset : 0
-                    })),
-                    selectedCity: appState.selectedCity || 'bekasi'
-                };
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+                await window.qalbuFB.save(user.uid, {
+                    name: profile.name,
+                    email: user.email || '',
+                    data: JSON.stringify({ profile, selectedCity: appState.selectedCity })
+                });
             } catch (err) {
-                console.warn('Gagal menyimpan state ke localStorage:', err);
+                cloudDirty = true;
+                console.warn('Gagal menyimpan ke Firebase:', err);
+                showToast('Gagal menyimpan ke cloud. Cek koneksi.');
             }
         }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') flushCloudSave();
+        });
+        window.addEventListener('pagehide', () => { flushCloudSave(); });
 
         function showToast(msg) {
             const banner = document.getElementById('toast-banner');
@@ -1105,74 +1088,13 @@
         function getSunnahDayInfo(dateObj, hijriInfo) {
             const dow = dateObj.getDay();
             const isAyyamulBidh = [13, 14, 15].includes(hijriInfo.day);
-            let holidayName = '';
-            let shortHolidayLabel = '';
-
-            if (hijriInfo.month === 1 && hijriInfo.day === 1) {
-                holidayName = 'Tahun Baru Islam (1 Muharram)';
-                shortHolidayLabel = 'Tahun Baru Islam';
-            } else if (hijriInfo.month === 1 && hijriInfo.day === 10) {
-                holidayName = 'Puasa Asyura (10 Muharram)';
-                shortHolidayLabel = 'Puasa Asyura';
-            } else if (hijriInfo.month === 3 && hijriInfo.day === 12) {
-                holidayName = 'Maulid Nabi Muhammad SAW';
-                shortHolidayLabel = 'Maulid Nabi';
-            } else if (hijriInfo.month === 7 && hijriInfo.day === 27) {
-                holidayName = 'Isra Mi\'raj';
-                shortHolidayLabel = 'Isra Mi\'raj';
-            } else if (hijriInfo.month === 10 && hijriInfo.day === 1) {
-                holidayName = 'Hari Raya Idul Fitri (1 Syawal)';
-                shortHolidayLabel = 'Idul Fitri';
-            } else if (hijriInfo.month === 12 && hijriInfo.day === 9) {
-                holidayName = 'Puasa Arafah (9 Dzulhijjah)';
-                shortHolidayLabel = 'Puasa Arafah';
-            } else if (hijriInfo.month === 12 && hijriInfo.day === 10) {
-                holidayName = 'Hari Raya Idul Adha (10 Dzulhijjah)';
-                shortHolidayLabel = 'Idul Adha';
-            }
-
-            if (holidayName) {
-                return {
-                    type: 'holiday',
-                    badge: 'Hari Raya / PHBI',
-                    shortLabel: shortHolidayLabel,
-                    note: holidayName
-                };
-            }
-
-            const sunnahs = [];
-            const shortLabels = [];
-            if (isAyyamulBidh) {
-                sunnahs.push('Puasa Sunnah Ayyamul Bidh (13–15 H)');
-                shortLabels.push('Ayyamul Bidh');
-            }
-            if (dow === 1) {
-                sunnahs.push('Puasa Sunnah Senin');
-                shortLabels.push('Puasa Senin');
-            }
-            if (dow === 4) {
-                sunnahs.push('Puasa Sunnah Kamis');
-                shortLabels.push('Puasa Kamis');
-            }
-            if (dow === 5) {
-                sunnahs.push('Sunnah Jum\'at & Al-Kahfi');
-                shortLabels.push('Sunnah Jum\'at');
-            }
-
-            if (sunnahs.length) {
-                return {
-                    type: 'sunnah',
-                    badge: 'Puasa / Sunnah',
-                    shortLabel: shortLabels.join(' • '),
-                    note: sunnahs.join(' • ')
-                };
-            }
-
+            const badges = [];
+            if (dow === 1 || dow === 4) badges.push('Sunnah Senin–Kamis');
+            if (dow === 5) badges.push('Hari Jum\'at (Al-Kahfi)');
+            if (isAyyamulBidh) badges.push('Ayyamul Bidh (13–15 H)');
             return {
-                type: 'normal',
-                badge: 'Hari Biasa',
-                shortLabel: '',
-                note: 'Tanggal Hijriah & Masehi umum'
+                badge: badges.length ? badges[0] : 'Hari Biasa',
+                note: badges.length ? `Amalan dianjurkan: ${badges.join(' • ')}` : 'Perbanyak dzikir, tilawah & sedekah harian'
             };
         }
 
@@ -1195,116 +1117,142 @@
             if (isMuslimah) {
                 return `<div class="${bg} w-full h-full rounded-2xl flex items-center justify-center relative overflow-hidden">
                     <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 3.5C9.4 3.5 4.8 9.8 4.8 18.8C4.8 24.4 3.6 28.6 2.8 31.8H33.2C32.4 28.6 31.2 24.4 31.2 18.8C31.2 9.8 26.6 3.5 18 3.5Z" fill="currentColor" fill-opacity="0.34" />
-                        <path d="M18 5.6L14 3.2C13.2 2.8 12.6 3.8 13.3 4.6L16.2 6.5" fill="currentColor" fill-opacity="0.45" />
-                        <path d="M18 5.6L22 3.2C22.8 2.8 23.4 3.8 22.7 4.6L19.8 6.5" fill="currentColor" fill-opacity="0.45" />
-                        <circle cx="18" cy="5.9" r="1.2" fill="currentColor" />
-                        <ellipse cx="18" cy="18.2" rx="6.9" ry="6.2" fill="#FDFBF7" />
-                        <path d="M11.3 16.5C9.3 18.5 8.8 22.2 10.2 25.8" />
-                        <path d="M24.7 16.5C26.7 18.5 27.2 22.2 25.8 25.8" />
-                        <path d="M12.2 23.4C14.2 25.6 21.8 25.6 23.8 23.4" />
-                        <circle cx="15.1" cy="17.8" r="1.9" fill="currentColor" stroke="none" />
-                        <circle cx="20.9" cy="17.8" r="1.9" fill="currentColor" stroke="none" />
-                        <circle cx="15.65" cy="17.15" r="0.68" fill="#FFFFFF" stroke="none" />
-                        <circle cx="21.45" cy="17.15" r="0.68" fill="#FFFFFF" stroke="none" />
-                        <ellipse cx="12.8" cy="20.1" rx="1.6" ry="0.9" fill="#D98A9E" fill-opacity="0.75" stroke="none" />
-                        <ellipse cx="23.2" cy="20.1" rx="1.6" ry="0.9" fill="#D98A9E" fill-opacity="0.75" stroke="none" />
-                        <path d="M16.3 20.8C17.1 21.85 18.9 21.85 19.7 20.8" />
-                        <path d="M8.8 31.8C10.5 27.6 13.8 26.2 18 26.2C22.2 26.2 25.5 27.6 27.2 31.8" />
+                        <!-- Kerudung chibi perempuan menggemaskan -->
+                        <path d="M18 4.5C9.6 4.5 5.6 11 5.6 19.6C5.6 24.8 4.8 28.2 4 31H32C31.2 28.2 30.4 24.8 30.4 19.6C30.4 11 26.4 4.5 18 4.5Z" fill="currentColor" fill-opacity="0.24" />
+                        <!-- Pita kecil lucu di puncak kerudung -->
+                        <path d="M18 6.4L14.8 4.4C14.1 4 13.5 4.8 14 5.5L16.4 7.2" fill="currentColor" fill-opacity="0.35" />
+                        <path d="M18 6.4L21.2 4.4C21.9 4 22.5 4.8 22 5.5L19.6 7.2" fill="currentColor" fill-opacity="0.35" />
+                        <circle cx="18" cy="6.6" r="1.1" fill="currentColor" />
+                        <!-- Wajah bulat chibi perempuan -->
+                        <ellipse cx="18" cy="18.6" rx="7.3" ry="6.7" fill="#FDFBF7" />
+                        <!-- Mata chibi bulat besar berbinar -->
+                        <circle cx="15" cy="18.1" r="1.85" fill="currentColor" stroke="none" />
+                        <circle cx="21" cy="18.1" r="1.85" fill="currentColor" stroke="none" />
+                        <circle cx="15.55" cy="17.45" r="0.65" fill="#FFFFFF" stroke="none" />
+                        <circle cx="21.55" cy="17.45" r="0.65" fill="#FFFFFF" stroke="none" />
+                        <!-- Pipi chibi merona -->
+                        <ellipse cx="12.8" cy="20.5" rx="1.55" ry="0.9" fill="#D98A9E" fill-opacity="0.65" stroke="none" />
+                        <ellipse cx="23.2" cy="20.5" rx="1.55" ry="0.9" fill="#D98A9E" fill-opacity="0.65" stroke="none" />
+                        <!-- Senyum chibi manis -->
+                        <path d="M16.3 21.1C17.2 22.15 18.8 22.15 19.7 21.1" />
+                        <!-- Lipatan kerudung -->
+                        <path d="M10.8 29.8C13 26.6 15.4 25.6 18 25.6C20.6 25.6 23 26.6 25.2 29.8" />
                     </svg>
                 </div>`;
             }
             return `<div class="${bg} w-full h-full rounded-2xl flex items-center justify-center relative overflow-hidden">
                 <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Kopiah / peci chibi laki-laki menggemaskan -->
                     <path d="M9.6 12.6L11.8 6.8C15.8 5.5 20.2 5.5 24.2 6.8L26.4 12.6H9.6Z" fill="currentColor" fill-opacity="0.32" />
                     <path d="M10.6 12.6H25.4" stroke-width="2.2" />
                     <path d="M15.5 6.4L18 9.2L20.5 6.4" stroke-width="1.5" />
+                    <!-- Wajah bulat chibi laki-laki -->
                     <ellipse cx="18" cy="18.8" rx="7.3" ry="6.6" fill="#FDFBF7" />
+                    <!-- Poni chibi lucu -->
                     <path d="M13 13.8C14.8 15.3 16.6 14.8 18 13.5C19.4 14.8 21.2 15.3 23 13.8" stroke-width="1.65" />
+                    <!-- Mata chibi bulat besar berbinar -->
                     <circle cx="15.1" cy="18.2" r="1.8" fill="currentColor" stroke="none" />
                     <circle cx="20.9" cy="18.2" r="1.8" fill="currentColor" stroke="none" />
                     <circle cx="15.65" cy="17.55" r="0.62" fill="#FFFFFF" stroke="none" />
                     <circle cx="21.45" cy="17.55" r="0.62" fill="#FFFFFF" stroke="none" />
+                    <!-- Pipi chibi -->
                     <ellipse cx="13" cy="20.5" rx="1.5" ry="0.85" fill="#7E9E8A" fill-opacity="0.55" stroke="none" />
                     <ellipse cx="23" cy="20.5" rx="1.5" ry="0.85" fill="#7E9E8A" fill-opacity="0.55" stroke="none" />
+                    <!-- Senyum chibi ceria -->
                     <path d="M16.2 21.2C17.1 22.2 18.9 22.2 19.8 21.2" />
+                    <!-- Baju koko chibi -->
                     <path d="M8 31C9.2 26.8 13.1 25.5 18 25.5C22.9 25.5 26.8 26.8 28 31" />
                 </svg>
             </div>`;
         }
 
-        function deleteProfileById(event, profileId) {
-            if (event) event.stopPropagation();
-            if (appState.profiles.length <= 1) {
-                showToast('Minimal harus ada 1 profil tersimpan.');
+        // ===================== LOGIN GOOGLE (FIREBASE) =====================
+        let pendingFirebaseUser = null;
+
+        function showAuthView(view) {
+            document.getElementById('login-view').classList.toggle('hidden', view !== 'login');
+            document.getElementById('setup-profile-view').classList.toggle('hidden', view !== 'setup');
+        }
+
+        function setLoginBusy(busy, label) {
+            const btn = document.getElementById('google-login-btn');
+            const lbl = document.getElementById('google-login-label');
+            if (!btn || !lbl) return;
+            btn.disabled = !!busy;
+            lbl.textContent = label || (busy ? 'Memproses...' : 'Masuk dengan Google');
+        }
+
+        function showLoginError(msg) {
+            const el = document.getElementById('login-error-msg');
+            if (!el) return;
+            el.textContent = msg || '';
+            el.classList.toggle('hidden', !msg);
+        }
+
+        function initAuthUI() {
+            showAuthView('login');
+            if (!window.qalbuFB) {
+                setLoginBusy(true, 'Masuk dengan Google');
+                showLoginError('Firebase gagal dimuat. Cek koneksi internet lalu muat ulang halaman.');
+            } else if (!window.qalbuFB.configured) {
+                setLoginBusy(true, 'Masuk dengan Google');
+                showLoginError('Firebase belum dikonfigurasi. Isi firebaseConfig di kode.');
+            }
+            // Selain itu: tombol aktif setelah event auth pertama dari Firebase.
+        }
+
+        async function loginWithGoogle() {
+            showLoginError('');
+            if (!window.qalbuFB?.configured) {
+                showLoginError('Firebase belum dikonfigurasi.');
                 return;
             }
-            const idx = appState.profiles.findIndex(p => p.id === profileId);
-            if (idx === -1) return;
-            const removed = appState.profiles[idx];
-            appState.profiles.splice(idx, 1);
-            saveAppState();
-            if (activeProfileId === profileId) {
-                logoutProfile();
-            } else {
-                renderProfileSelection();
+            setLoginBusy(true, 'Membuka Google...');
+            try {
+                await window.qalbuFB.signIn();
+                // Lanjutannya ditangani event 'qalbu-auth'
+            } catch (err) {
+                console.warn('Login Google gagal:', err);
+                setLoginBusy(false);
+                if (err?.code === 'auth/popup-closed-by-user' || err?.code === 'auth/cancelled-popup-request') return;
+                if (err?.code === 'auth/unauthorized-domain') {
+                    showLoginError('Domain ini belum diizinkan di Firebase (Authentication → Settings → Authorized domains).');
+                } else {
+                    showLoginError('Login Google gagal. Coba lagi.');
+                }
             }
-            showToast(`Profil ${removed.name} dihapus.`);
         }
 
-        function renderProfileSelection() {
-            const grid = document.getElementById('profile-cards-grid');
-            if (!grid) return;
-            grid.innerHTML = appState.profiles.map(p => {
-                const isMuslimah = p.category === 'muslimah';
-                return `<div onclick="openPinModal('${p.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPinModal('${p.id}');}" class="relative w-full text-left bg-white hover:bg-pastel-cream border border-pastel-warm rounded-2xl p-4 pr-10 flex items-center justify-between gap-3 transition shadow-2xs interactive-card cursor-pointer">
-                    <button type="button" onclick="deleteProfileById(event, '${p.id}')" aria-label="Hapus profil ${p.name}" title="Hapus profil ${p.name}"
-                        class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-pastel-cream hover:bg-pastel-roseLight text-pastel-muted hover:text-pastel-roseDark flex items-center justify-center text-xs font-extrabold transition cursor-pointer">
-                        ×
-                    </button>
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-12 h-12 shrink-0">${renderAvatarSVG(p.accent || 'sage', isMuslimah)}</div>
-                        <div class="min-w-0">
-                            <h3 class="text-sm sm:text-base font-extrabold text-pastel-ink truncate">${p.name}</h3>
-                            <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mt-0.5 ${isMuslimah ? 'bg-pastel-roseLight text-pastel-roseDark' : 'bg-pastel-sageLight text-pastel-sageDark'}">${isMuslimah ? 'Muslimah' : 'Umum / Ikhwan'}</span>
-                        </div>
-                    </div>
-                    <span class="text-xs font-extrabold text-pastel-sageDark shrink-0">Masuk →</span>
-                </div>`;
-            }).join('');
-        }
+        window.addEventListener('qalbu-auth', (e) => { handleAuthChange(e.detail.user); });
 
-        function openPinModal(profileId) {
-            const p = appState.profiles.find(item => item.id === profileId);
-            if (!p) return;
-            pendingLoginProfileId = profileId;
-            document.getElementById('profile-selection-view').classList.add('hidden');
-            document.getElementById('add-profile-view').classList.add('hidden');
-            document.getElementById('pin-entry-view').classList.remove('hidden');
-            document.getElementById('selected-profile-name').textContent = p.name;
-            document.getElementById('selected-profile-avatar').innerHTML = renderAvatarSVG(p.accent || 'sage', p.category === 'muslimah');
-            document.getElementById('pin-error-msg').classList.add('hidden');
-            const input = document.getElementById('pin-input');
-            input.value = '';
-            setTimeout(() => input.focus(), 60);
-        }
-
-        function backToProfiles() {
-            pendingLoginProfileId = null;
-            document.getElementById('pin-entry-view').classList.add('hidden');
-            document.getElementById('add-profile-view').classList.add('hidden');
-            document.getElementById('profile-selection-view').classList.remove('hidden');
-        }
-
-        function openAddProfileModal() {
-            document.getElementById('profile-selection-view').classList.add('hidden');
-            document.getElementById('pin-entry-view').classList.add('hidden');
-            document.getElementById('add-profile-view').classList.remove('hidden');
-            selectNewProfileCategory('muslimah');
-        }
-
-        function closeAddProfileModal() {
-            backToProfiles();
+        async function handleAuthChange(user) {
+            if (!user) {
+                resetToLoggedOut();
+                return;
+            }
+            if (activeProfileId === user.uid) return;
+            setLoginBusy(true, 'Memuat data...');
+            showLoginError('');
+            try {
+                const doc = await window.qalbuFB.load(user.uid);
+                if (doc && doc.data) {
+                    const saved = JSON.parse(doc.data);
+                    appState = { profiles: [saved.profile], selectedCity: saved.selectedCity || 'bekasi' };
+                    loginSuccess(saved.profile.id);
+                    showToast(`Selamat datang kembali, ${saved.profile.name}!`);
+                } else {
+                    pendingFirebaseUser = user;
+                    document.getElementById('setup-google-email').textContent = user.email || '';
+                    document.getElementById('new-profile-name').value = ((user.displayName || '').split(' ')[0] || '').trim();
+                    selectNewProfileCategory('muslimah');
+                    showAuthView('setup');
+                }
+            } catch (err) {
+                console.warn('Gagal memuat data:', err);
+                showAuthView('login');
+                setLoginBusy(false);
+                showLoginError('Gagal memuat data. Pastikan Firestore aktif dan aturan keamanannya sudah diatur.');
+            }
         }
 
         function selectNewProfileCategory(cat) {
@@ -1320,80 +1268,44 @@
             }
         }
 
-        function createNewProfile() {
-            const nameInput = document.getElementById('new-profile-name');
-            const pinInput = document.getElementById('new-profile-pin');
-            const name = nameInput.value.trim();
-            const pin = pinInput.value.trim();
+        async function createNewProfile() {
+            const user = pendingFirebaseUser || window.qalbuFB?.user();
+            const name = document.getElementById('new-profile-name').value.trim();
+            if (!user) return;
             if (!name) {
                 showToast('Masukkan nama panggilan terlebih dahulu.');
                 return;
             }
-            if (!/^\d{4}$/.test(pin)) {
-                showToast('PIN harus 4 angka.');
-                return;
-            }
-            const id = `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now().toString().slice(-4)}`;
-            appState.profiles.push({
-                id,
+            const btn = document.getElementById('save-profile-btn');
+            btn.disabled = true;
+            const profile = {
+                id: user.uid,
                 name,
-                pin,
                 category: newProfileCategory,
                 accent: newProfileCategory === 'muslimah' ? 'rose' : 'sage',
                 haidDates: [],
                 cycleLength: 28,
-                mensMonthOffset: 0,
                 logs: {},
                 favoriteDoas: [],
-                readDoas: []
-            });
-            saveAppState();
-            nameInput.value = '';
-            pinInput.value = '';
-            showToast(`Profil ${name} berhasil dibuat!`);
-            loginSuccess(id);
-        }
-
-        function submitPin() {
-            const p = appState.profiles.find(item => item.id === pendingLoginProfileId);
-            const pinVal = document.getElementById('pin-input').value.trim();
-            if (!p) return;
-            if (pinVal === p.pin) {
-                loginSuccess(p.id);
-            } else {
-                document.getElementById('pin-error-msg').classList.remove('hidden');
+                readDoas: [],
+                email: user.email || ''
+            };
+            appState = { profiles: [profile], selectedCity: 'bekasi' };
+            activeProfileId = profile.id;
+            cloudDirty = true;
+            try {
+                await flushCloudSave();
+                if (cloudDirty) throw new Error('save failed');
+                pendingFirebaseUser = null;
+                showToast(`Profil ${name} berhasil dibuat!`);
+                loginSuccess(profile.id);
+            } catch (err) {
+                activeProfileId = null;
+                appState = { profiles: [], selectedCity: 'bekasi' };
+            } finally {
+                btn.disabled = false;
             }
         }
-
-        function appendPinDigit(digit) {
-            const input = document.getElementById('pin-input');
-            if (!input || input.value.length >= 4) return;
-            input.value += String(digit);
-            document.getElementById('pin-error-msg')?.classList.add('hidden');
-            if (input.value.length === 4) {
-                submitPin();
-            }
-        }
-
-        function backspacePinDigit() {
-            const input = document.getElementById('pin-input');
-            if (!input) return;
-            input.value = input.value.slice(0, -1);
-            document.getElementById('pin-error-msg')?.classList.add('hidden');
-        }
-
-        function clearPinInput() {
-            const input = document.getElementById('pin-input');
-            if (!input) return;
-            input.value = '';
-            document.getElementById('pin-error-msg')?.classList.add('hidden');
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !document.getElementById('pin-entry-view')?.classList.contains('hidden')) {
-                submitPin();
-            }
-        });
 
         function loginSuccess(profileId) {
             activeProfileId = profileId;
@@ -1404,13 +1316,24 @@
             renderAll();
         }
 
-        function logoutProfile() {
+        function resetToLoggedOut() {
+            clearTimeout(cloudSaveTimer);
+            cloudDirty = false;
             activeProfileId = null;
+            pendingFirebaseUser = null;
+            appState = { profiles: [], selectedCity: 'bekasi' };
             document.getElementById('main-app-shell').classList.add('hidden');
             document.getElementById('bottom-nav-bar').classList.add('hidden');
             document.getElementById('auth-screen').classList.remove('hidden');
-            backToProfiles();
-            renderProfileSelection();
+            showAuthView('login');
+            showLoginError('');
+            if (window.qalbuFB?.configured) setLoginBusy(false);
+        }
+
+        async function logoutProfile() {
+            try { await flushCloudSave(); } catch (e) {}
+            try { await window.qalbuFB?.signOut(); } catch (e) {}
+            resetToLoggedOut();
         }
 
         function switchTab(tabName) {
@@ -1454,6 +1377,7 @@
             }
 
             const haidSet = new Set(dates);
+            // Hitung hari beruntun sampai hari terakhir haid atau hari ini
             let anchorDate = isTodayHaid ? new Date(today) : parseDateKey(dates[dates.length - 1]);
             let consecutiveDays = 0;
             let cursor = new Date(anchorDate);
@@ -1466,6 +1390,7 @@
             const hphtKey = dates[dates.length - 1];
             const hphtDate = parseDateKey(hphtKey);
 
+            // Hitung 3 siklus haid berikutnya (setiap siklus cycleLen hari)
             const fertileSet = new Set();
             const predictedSet = new Set();
             const threeMonthCycles = [];
@@ -1512,22 +1437,6 @@
                 fertileSet,
                 predictedSet
             };
-        }
-
-        function changeMensMonthOffset(delta) {
-            const p = getActiveProfile();
-            if (!p) return;
-            p.mensMonthOffset = (typeof p.mensMonthOffset === 'number' ? p.mensMonthOffset : 0) + delta;
-            saveAppState();
-            renderMenstruasiTab(p);
-        }
-
-        function resetMensMonthOffset() {
-            const p = getActiveProfile();
-            if (!p) return;
-            p.mensMonthOffset = 0;
-            saveAppState();
-            renderMenstruasiTab(p);
         }
 
         function toggleTodayHaid() {
@@ -1636,8 +1545,7 @@
 
             const info = getHaidCycleSummary(profile);
             const isLiburSholat = info.isTodayHaid && !info.isIstihadhah;
-            const profileMonthOffset = typeof profile.mensMonthOffset === 'number' ? profile.mensMonthOffset : 0;
-            const viewDate = new Date(new Date().getFullYear(), new Date().getMonth() + profileMonthOffset, 1);
+            const viewDate = new Date(new Date().getFullYear(), new Date().getMonth() + calendarMonthOffset, 1);
             const year = viewDate.getFullYear();
             const month = viewDate.getMonth();
             const monthTitle = viewDate.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
@@ -1697,6 +1605,7 @@
                     </button>
                 </div>
 
+                <!-- Ringkasan Masa Subur & Deteksi Istihadhah -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="bg-white muslim-frame-card rounded-3xl p-4 sm:p-5 border border-pastel-warm shadow-card">
                         <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pastel-sageLight text-pastel-sageDark mb-1.5">Masa Subur &amp; Siklus</span>
@@ -1719,6 +1628,7 @@
                     </div>
                 </div>
 
+                <!-- Estimasi Haid 3 Bulan Ke Depan -->
                 <div class="bg-white muslim-frame-card rounded-3xl p-4 sm:p-5 border border-pastel-warm shadow-card space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <h3 class="text-sm sm:text-base font-extrabold text-pastel-ink">Estimasi Haid &amp; Masa Subur (3 Bulan Ke Depan)</h3>
@@ -1734,14 +1644,15 @@
                     </div>
                 </div>
 
+                <!-- Kalender Tunggal Menstruasi -->
                 <div class="bg-white muslim-frame-card rounded-3xl p-4 sm:p-6 border border-pastel-warm shadow-card space-y-4">
                     <div class="flex items-center justify-between gap-2">
-                        <button onclick="changeMensMonthOffset(-1)" class="w-9 h-9 rounded-2xl bg-pastel-cream border border-pastel-warm font-extrabold text-pastel-ink hover:bg-pastel-warm cursor-pointer">←</button>
-                        <button onclick="resetMensMonthOffset()" class="text-center cursor-pointer">
+                        <button onclick="changeCalendarMonth(-1)" class="w-9 h-9 rounded-2xl bg-pastel-cream border border-pastel-warm font-extrabold text-pastel-ink hover:bg-pastel-warm cursor-pointer">←</button>
+                        <button onclick="resetCalendarToToday()" class="text-center cursor-pointer">
                             <h3 class="text-sm sm:text-lg font-extrabold text-pastel-ink">${monthTitle}</h3>
-                            <p class="text-[10px] text-pastel-muted">Data khusus ${profile.name} • Ketuk nama bulan untuk kembali ke bulan ini</p>
+                            <p class="text-[10px] text-pastel-muted">Ketuk nama bulan untuk kembali ke bulan ini • Ketuk tanggal untuk toggle Libur Sholat</p>
                         </button>
-                        <button onclick="changeMensMonthOffset(1)" class="w-9 h-9 rounded-2xl bg-pastel-cream border border-pastel-warm font-extrabold text-pastel-ink hover:bg-pastel-warm cursor-pointer">→</button>
+                        <button onclick="changeCalendarMonth(1)" class="w-9 h-9 rounded-2xl bg-pastel-cream border border-pastel-warm font-extrabold text-pastel-ink hover:bg-pastel-warm cursor-pointer">→</button>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
@@ -1758,6 +1669,7 @@
                     </div>
                 </div>
 
+                <!-- Catat / Ubah Tanggal Haid Manual -->
                 <div class="bg-white muslim-frame-card rounded-3xl p-4 sm:p-5 border border-pastel-warm shadow-card">
                     <h3 class="text-sm sm:text-base font-extrabold text-pastel-ink">Catat / Ubah Tanggal Haid</h3>
                     <p class="text-xs text-pastel-muted mt-0.5 mb-3">Pilih tanggal untuk menandai atau menghapus catatan Libur Sholat</p>
@@ -1770,6 +1682,7 @@
                     </div>
                 </div>
 
+                <!-- Edukasi Istihadhah -->
                 <div class="bg-white muslim-frame-card rounded-3xl p-4 sm:p-5 border border-pastel-warm shadow-card space-y-2.5">
                     <h3 class="text-sm sm:text-base font-extrabold text-pastel-ink">Info Istihadhah: Mulai Kapan &amp; Ciri-Cirinya</h3>
                     <div class="space-y-2 text-xs sm:text-sm text-pastel-muted leading-relaxed">
@@ -1904,6 +1817,7 @@
             document.getElementById('iman-status-title').textContent = imanScore >= 80 ? 'MasyaAllah, Istiqamah!' : imanScore >= 40 ? 'Terus Jaga Ritme Baik' : 'Awal Langkah Baik';
             document.getElementById('iman-status-desc').textContent = isLiburSholat ? 'Tetap berzikir, berdoa & menjaga amalan harian.' : 'Gabungan capaian sholat wajib & amalan sunnah hari ini.';
 
+            // Riwayat 7 hari terakhir
             const histContainer = document.getElementById('history-7-days');
             const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
             const cards7 = [];
@@ -1923,6 +1837,7 @@
             }
             histContainer.innerHTML = cards7.join('');
 
+            // Hijriah & Ramadhan Countdown
             const hijri = getHijriInfo(today);
             const sunnahInfo = getSunnahDayInfo(today, hijri);
             document.getElementById('header-hijri-badge').textContent = hijri.full;
@@ -2128,6 +2043,7 @@
             return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
         }
 
+        // Perhitungan posisi matahari & waktu sholat berbasis koordinat & zona waktu (GMT+7/+8/+9)
         function computeDailyPrayerSchedule(dateObj, loc) {
             const doy = getDayOfYear(dateObj);
             const gamma = ((2 * Math.PI) / 365) * (doy - 1);
@@ -2160,16 +2076,17 @@
             }
 
             const haSunrise = hourAngleForZenith(90.833);
-            const haFajr = hourAngleForZenith(109.1);
-            const haIsha = hourAngleForZenith(107.6);
+            const haFajr = hourAngleForZenith(110);   // ~20 deg below horizon
+            const haIsha = hourAngleForZenith(108);   // ~18 deg below horizon
 
             const tanDiff = Math.abs(latRad - decl);
             const asharZenith = toDeg(Math.atan(1 + Math.tan(toRad(tanDiff))));
             const haAsr = hourAngleForZenith(90 - asharZenith);
 
-            const subuhMin = solarNoonMin - haFajr;
-            const terbitMin = solarNoonMin - haSunrise + 0.5;
-            const dzuhurMin = solarNoonMin + 0.5;
+            // Koreksi ihtiyati 2 menit
+            const subuhMin = solarNoonMin - haFajr + 2;
+            const terbitMin = solarNoonMin - haSunrise;
+            const dzuhurMin = solarNoonMin + 2;
             const asharMin = solarNoonMin + haAsr + 2;
             const maghribMin = solarNoonMin + haSunrise + 2;
             const isyaMin = solarNoonMin + haIsha + 2;
@@ -2473,10 +2390,16 @@
             const firstDow = new Date(year, month, 1).getDay();
             const daysInMonth = new Date(year, month + 1, 0).getDate();
             const todayKey = toDateKey(now);
+            const haidInfo = getHaidCycleSummary(profile);
 
             const headingEl = document.getElementById('islamic-month-heading');
             if (headingEl) {
                 headingEl.textContent = viewDate.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+            }
+
+            const legendHaid = document.getElementById('cal-legend-haid');
+            if (legendHaid) {
+                legendHaid.classList.toggle('hidden', profile?.category !== 'muslimah');
             }
 
             const grid = document.getElementById('islamic-calendar-grid');
@@ -2492,70 +2415,87 @@
                 const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
                 const hijri = getHijriInfo(dateObj);
                 const sunnah = getSunnahDayInfo(dateObj, hijri);
+                const isHaid = profile?.category === 'muslimah' && haidInfo.haidSet.has(key);
+                const wCount = profile?.logs?.[key]?.wajib ? Object.values(profile.logs[key].wajib).filter(Boolean).length : 0;
+                const isSunnahDay = sunnah.badge !== 'Hari Biasa';
                 const isToday = key === todayKey;
                 const isSelected = key === selectedCalendarDateKey;
 
                 let bgClass = 'bg-white border-pastel-warm text-pastel-ink hover:bg-pastel-cream';
-                let subTag = '';
-                if (sunnah.type === 'holiday') {
-                    bgClass = 'bg-pastel-sageLight border-pastel-sage text-pastel-sageDark font-bold';
-                    subTag = sunnah.shortLabel || 'Hari Raya';
-                } else if (sunnah.type === 'sunnah') {
-                    bgClass = 'bg-pastel-butterLight/80 border-pastel-butter/70 text-pastel-ink';
-                    subTag = sunnah.shortLabel || 'Sunnah';
+                if (isHaid) {
+                    bgClass = 'bg-pastel-roseLight border-pastel-rose text-pastel-roseDark';
+                } else if (wCount === 5) {
+                    bgClass = 'bg-pastel-sageLight border-pastel-sage/50 text-pastel-sageDark';
+                } else if (isSunnahDay) {
+                    bgClass = 'bg-pastel-butterLight/75 border-pastel-butter/60 text-pastel-ink';
                 }
 
                 const ringClass = isSelected ? 'ring-2 ring-pastel-sageDark' : (isToday ? 'ring-2 ring-pastel-ink/40' : '');
 
-                html += `<button type="button" onclick="selectCalendarDate('${key}')" class="h-14 sm:h-16 rounded-2xl border ${bgClass} ${ringClass} p-1 flex flex-col items-center justify-center transition cursor-pointer min-w-0">
+                html += `<button type="button" onclick="selectCalendarDate('${key}')" class="h-14 sm:h-16 rounded-2xl border ${bgClass} ${ringClass} p-1 flex flex-col items-center justify-center transition cursor-pointer">
                     <span class="text-xs sm:text-sm font-extrabold leading-none">${d}</span>
-                    <span class="text-[9px] font-bold text-pastel-muted mt-0.5 truncate max-w-full">${hijri.day} H</span>
-                    <span class="text-[8px] sm:text-[9px] font-extrabold leading-tight mt-0.5 truncate max-w-full ${sunnah.type === 'holiday' ? 'text-pastel-sageDark' : 'text-pastel-butterDark'}">${subTag}</span>
+                    <span class="text-[9px] font-bold text-pastel-muted mt-0.5">${hijri.day} H</span>
+                    <span class="text-[9px] font-extrabold leading-none mt-0.5">${isHaid ? 'Libur' : wCount > 0 ? `${wCount}/5` : isSunnahDay ? 'Sunnah' : ''}</span>
                 </button>`;
             }
             grid.innerHTML = html;
+
+            const detailBox = document.getElementById('selected-calendar-detail');
+            if (detailBox && selectedCalendarDateKey) {
+                const selDate = parseDateKey(selectedCalendarDateKey);
+                const selHijri = getHijriInfo(selDate);
+                const selSunnah = getSunnahDayInfo(selDate, selHijri);
+                const selHaid = profile?.category === 'muslimah' && haidInfo.haidSet.has(selectedCalendarDateKey);
+                const selWajib = profile?.logs?.[selectedCalendarDateKey]?.wajib ? Object.values(profile.logs[selectedCalendarDateKey].wajib).filter(Boolean).length : 0;
+                detailBox.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[10px] font-extrabold uppercase text-pastel-skyDark">${selHijri.full}</p>
+                        <h4 class="text-sm sm:text-base font-extrabold text-pastel-ink">${formatIndoDate(selDate)}</h4>
+                        <p class="text-xs text-pastel-muted mt-0.5">${selSunnah.note}</p>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-2xl text-xs font-extrabold ${selHaid ? 'bg-pastel-roseLight text-pastel-roseDark' : 'bg-pastel-sageLight text-pastel-sageDark'}">
+                        ${selHaid ? 'Libur Sholat' : `Sholat Wajib: ${selWajib}/5`}
+                    </span>
+                </div>`;
+            }
         }
 
         function renderProfileSettings(profile) {
             if (!profile) return;
             const nameInput = document.getElementById('edit-profile-name');
-            const pinInput = document.getElementById('edit-profile-pin');
+            const emailInput = document.getElementById('edit-profile-email');
             if (nameInput) nameInput.value = profile.name;
-            if (pinInput) pinInput.value = '';
+            if (emailInput) emailInput.value = window.qalbuFB?.user()?.email || profile.email || '';
         }
 
         function saveProfileSettings() {
             const p = getActiveProfile();
             if (!p) return;
             const newName = document.getElementById('edit-profile-name').value.trim();
-            const newPin = document.getElementById('edit-profile-pin').value.trim();
             if (!newName) {
                 showToast('Nama tidak boleh kosong.');
                 return;
             }
-            if (newPin && !/^\d{4}$/.test(newPin)) {
-                showToast('PIN baru harus 4 angka.');
-                return;
-            }
             p.name = newName;
-            if (newPin) p.pin = newPin;
             saveAppState();
             showToast('Pengaturan profil disimpan!');
             renderAll();
         }
 
-        function deleteCurrentProfile() {
-            if (appState.profiles.length <= 1) {
-                showToast('Minimal harus ada 1 profil tersimpan.');
-                return;
+        async function deleteCurrentProfile() {
+            const user = window.qalbuFB?.user();
+            if (!user) return;
+            if (!confirm('Hapus semua data ibadahmu dari akun ini? Tindakan ini tidak bisa dibatalkan.')) return;
+            try {
+                cloudDirty = false;
+                clearTimeout(cloudSaveTimer);
+                await window.qalbuFB.remove(user.uid);
+                showToast('Data berhasil dihapus.');
+                await logoutProfile();
+            } catch (err) {
+                console.warn(err);
+                showToast('Gagal menghapus data. Coba lagi.');
             }
-            const idx = appState.profiles.findIndex(p => p.id === activeProfileId);
-            if (idx === -1) return;
-            const removedName = appState.profiles[idx].name;
-            appState.profiles.splice(idx, 1);
-            saveAppState();
-            showToast(`Profil ${removedName} dihapus.`);
-            logoutProfile();
         }
 
         function renderAll() {
@@ -2592,7 +2532,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            renderProfileSelection();
+            initAuthUI();
             renderHadithCard();
             prayerCountdownInterval = setInterval(() => {
                 if (activeProfileId) {
